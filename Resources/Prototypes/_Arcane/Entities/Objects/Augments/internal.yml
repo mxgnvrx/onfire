@@ -287,16 +287,6 @@
   id: AugmentPaperworkPanelFilled
   suffix: Filled
   components:
-  - type: Storage
-    whitelist:
-      tags:
-      - Folder
-      - Pen
-      - Lighter
-      components:
-      - HandLabeler
-      - Stamp
-      - TapeRecorder
   - type: StorageFill
     contents:
     - id: Pen

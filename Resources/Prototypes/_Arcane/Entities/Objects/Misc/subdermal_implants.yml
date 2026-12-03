@@ -39,9 +39,9 @@
 - type: entity
   parent: BaseSubdermalImplant
   id: TacticalDeniabilityImplant
+  categories: [ HideSpawnMenu ]
   name: tactical deniability implant
   description: An enhanced version of the microbomb that directly plugs into the brain. No downsides, promise!
-  categories: [ HideSpawnMenu ]
   components:
   - type: SubdermalImplant
     implantationTimeMultiplier: 4
@@ -77,13 +77,15 @@
 - type: entity
   parent: BaseSubdermalImplant
   id: TacticalMapImplant
+  categories: [ HideSpawnMenu ]
   name: tactical map implant
   description: Provides you with a map of the target station.
-  categories: [ HideSpawnMenu ]
   components:
   - type: SubdermalImplant
     implantAction: ActionOpenTacticalMap
   - type: StationMap
+    showLocation: false
+    fallbackToCurrentGrid: false
   - type: TacticalMapImplant
   - type: UserInterface
     interfaces:

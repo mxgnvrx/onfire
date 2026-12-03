@@ -1683,6 +1683,11 @@
   components:
   - type: VentCrawler # goobstation - Ventcrawl
   - type: NukeOperative
+  # Arcane-Start
+  - type: AutoImplant
+    implants:
+    - TacticalMapImplant
+  # Arcane-End
 
 - type: entity
   name: kobold
@@ -1859,6 +1864,11 @@
   suffix: NukeOps
   components:
   - type: NukeOperative
+  # Arcane-Start
+  - type: AutoImplant
+    implants:
+    - TacticalMapImplant
+  # Arcane-End
 
 - type: entity
   name: guidebook monkey

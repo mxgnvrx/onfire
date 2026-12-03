@@ -11,6 +11,8 @@ public sealed class StationMapBoundUserInterface : BoundUserInterface
     [ViewVariables]
     private StationMapWindow? _window;
 
+    private TacticalMapUpdateMessage? _tacticalMapUpdate; // Arcane
+
     public StationMapBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
     {
     }
@@ -29,7 +31,7 @@ public sealed class StationMapBoundUserInterface : BoundUserInterface
         {
             gridUid = comp.TargetGrid;
         }
-        else if (EntMan.TryGetComponent<TransformComponent>(Owner, out var xform))
+        else if (comp?.FallbackToCurrentGrid != false && EntMan.TryGetComponent<TransformComponent>(Owner, out var xform)) // Arcane-Edit
         {
             gridUid = xform.GridUid;
         }
@@ -47,18 +49,29 @@ public sealed class StationMapBoundUserInterface : BoundUserInterface
             _window.Set(stationName, gridUid, Owner);
         else
             _window.Set(stationName, gridUid, null);
+
+        UpdateTacticalMap(); // Arcane
     }
 
     // Arcane-Start
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
         base.ReceiveMessage(message);
-        if (_window == null || message is not TacticalMapUpdateMessage update)
+        if (message is not TacticalMapUpdateMessage update)
             return;
 
-        EntMan.TryGetEntity(update.Grid, out var grid);
+        _tacticalMapUpdate = update;
+        UpdateTacticalMap();
+    }
+
+    private void UpdateTacticalMap()
+    {
+        if (_window == null || _tacticalMapUpdate == null)
+            return;
+
+        EntMan.TryGetEntity(_tacticalMapUpdate.Grid, out var grid);
         var stationName = EntMan.TryGetComponent<MetaDataComponent>(grid, out var metadata) ? metadata.EntityName : string.Empty;
-        _window.SetTacticalMarkers(stationName, grid, Owner, update.Allies);
+        _window.SetTacticalMarkers(stationName, grid, Owner, _tacticalMapUpdate.Allies);
     }
     // Arcane-End
 }

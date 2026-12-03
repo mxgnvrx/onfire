@@ -19,8 +19,8 @@
     - id: MedkitCombatStandardFilled
 
 - type: entity
-  id: CratePaperworkImplants
   parent: CrateMedical
+  id: CratePaperworkImplants
   name: paperwork implant crate
   description: A crate containing two implants, which can be surgically implanted to effectivize crewmembers at paperwork.
   components:

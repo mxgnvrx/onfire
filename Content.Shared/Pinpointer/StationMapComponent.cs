@@ -13,6 +13,11 @@ public sealed partial class StationMapComponent : Component
     [DataField, AutoNetworkedField]
     public bool ShowLocation = true;
 
+    // Arcane-Start
+    [DataField, AutoNetworkedField]
+    public bool FallbackToCurrentGrid = true;
+    // Arcane-End
+
     /// <summary>
     /// If true, when this entity initializes it will target and remember the station grid of the map the entity is in.
     /// If there is no station, the entity will target a random station in the current session.

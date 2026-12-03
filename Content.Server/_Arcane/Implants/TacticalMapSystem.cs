@@ -40,6 +40,13 @@ public sealed class TacticalMapSystem : EntitySystem
         SubscribeLocalEvent<StationEventComponent, GameRuleEndedEvent>(OnStationEventEnded);
         SubscribeLocalEvent<TacticalMapOperationComponent, ItemPurchasedEvent>(OnRadioPurchased);
         SubscribeLocalEvent<TacticalMapOperationComponent, MindAddedMessage>(OnMindAdded);
+        SubscribeLocalEvent<TacticalMapImplantComponent, BoundUIOpenedEvent>(OnUiOpened);
+    }
+
+    private void OnUiOpened(Entity<TacticalMapImplantComponent> ent, ref BoundUIOpenedEvent args)
+    {
+        if (Equals(args.UiKey, StationMapUiKey.Key) && TryComp<SubdermalImplantComponent>(ent, out var subdermal))
+            SendMapUpdate((ent, subdermal), args.Actor);
     }
 
     private void OnStationEventEnded(Entity<StationEventComponent> ent, ref GameRuleEndedEvent args)
@@ -101,13 +108,18 @@ public sealed class TacticalMapSystem : EntitySystem
         {
             foreach (var actor in _ui.GetActors(implant, StationMapUiKey.Key))
             {
-                var message = actor == subdermal.ImplantedEntity
-                    ? GetMapUpdate(actor)
-                    : new TacticalMapUpdateMessage(null, []);
-                // UI state is replicated with the implant. Send positions only to the open UI's actor.
-                _ui.ServerSendUiMessage(implant, StationMapUiKey.Key, message, actor);
+                SendMapUpdate((implant, subdermal), actor);
             }
         }
+    }
+
+    private void SendMapUpdate(Entity<SubdermalImplantComponent> implant, EntityUid actor)
+    {
+        var message = actor == implant.Comp.ImplantedEntity
+            ? GetMapUpdate(actor)
+            : new TacticalMapUpdateMessage(null, []);
+        // UI state is replicated with the implant. Send positions only to the open UI's actor.
+        _ui.ServerSendUiMessage(implant.Owner, StationMapUiKey.Key, message, actor);
     }
 
     private TacticalMapUpdateMessage GetMapUpdate(EntityUid viewer)

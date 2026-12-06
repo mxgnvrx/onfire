@@ -115,6 +115,7 @@
   description: Call in a well armed assault cyborg, instantly!
   suffix: NukeOps
   components:
+    - type: TacticalMapOperation # Arcane
     - type: GhostRole
       name: ghost-role-information-syndicate-cyborg-assault-name
       description: ghost-role-information-syndicate-cyborg-description
